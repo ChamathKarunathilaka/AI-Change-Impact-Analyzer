@@ -1,0 +1,45 @@
+server:
+  address: ${SERVER_ADDRESS:127.0.0.1}
+  port: ${SERVER_PORT:8080}
+spring:
+  datasource:
+    url: ${DB_URL:jdbc:h2:file:./data/impact;AUTO_SERVER=TRUE}
+    username: ${DB_USERNAME:sa}
+    password: ${DB_PASSWORD:}
+  jpa:
+    open-in-view: false
+    hibernate:
+      ddl-auto: update
+  servlet:
+    multipart:
+      max-file-size: 50MB
+      max-request-size: 51MB
+  jackson:
+    serialization:
+      indent-output: false
+impact:
+  ai:
+    enabled: ${AI_ENABLED:false}
+    api-key: ${ANTHROPIC_API_KEY:}
+    model: ${ANTHROPIC_MODEL:claude-sonnet-4-6}
+    timeout-millis: ${AI_TIMEOUT_MILLIS:60000}
+    max-input-chars: ${AI_MAX_INPUT_CHARS:32000}
+    max-impacts: ${AI_MAX_IMPACTS:30}
+    max-commits-per-impact: ${AI_MAX_COMMITS_PER_IMPACT:5}
+    max-output-tokens: ${AI_MAX_OUTPUT_TOKENS:4096}
+    max-response-chars: ${AI_MAX_RESPONSE_CHARS:20000}
+  git:
+    max-commits: ${GIT_MAX_COMMITS:200}
+    max-files-per-commit: ${GIT_MAX_FILES_PER_COMMIT:200}
+    max-cochange-files: ${GIT_MAX_COCHANGE_FILES:50}
+    max-recent-commits: ${GIT_MAX_RECENT_COMMITS:5}
+    timeout-millis: ${GIT_TIMEOUT_MILLIS:5000}
+  traversal:
+    max-depth: ${IMPACT_MAX_DEPTH:3}
+    max-results: ${IMPACT_MAX_RESULTS:500}
+  storage-root: ${STORAGE_ROOT:${user.dir}/data/repositories}
+  import-root: ${IMPORT_ROOT:${user.dir}/..}
+  ignored-directories: [node_modules, target, build, dist, .git, .idea, .vscode, .gradle, .next, coverage, vendor, __pycache__]
+  max-files: 10000
+  max-file-bytes: 2097152
+  max-total-bytes: 104857600
